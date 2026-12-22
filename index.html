@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="单人五子棋，执黑与电脑对弈。">
+  <title>静弈 · 单人五子棋</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="gomoku.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header class="site-header frame">
+    <div class="brand">
+      <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true">
+        <rect width="32" height="32" rx="8" fill="currentColor"/>
+        <path d="M8 11h16M8 21h16M11 8v16M21 8v16" stroke="#fff4e6" stroke-width="1.25"/>
+        <circle cx="21" cy="11" r="3" fill="#fff4e6"/>
+      </svg>
+      <span>静弈</span>
+    </div>
+    <span class="header-note">15 × 15 棋盘</span>
+  </header>
+
+  <main class="frame">
+    <div class="intro">
+      <p class="eyebrow">单人对弈</p>
+      <h1>五子棋</h1>
+      <p class="intro-note">选择玩法，与电脑对弈。</p>
+    </div>
+
+    <div class="game-layout" data-mode="setup">
+      <section id="turn-panel" class="turn-panel" data-stone="empty" aria-label="棋局状态">
+        <span class="turn-stone" aria-hidden="true"></span>
+        <div role="status" aria-atomic="true">
+          <p id="turn-title" class="turn-title">准备开局</p>
+          <p id="turn-detail" class="turn-detail">选好设置后即可开始对弈。</p>
+        </div>
+      </section>
+
+      <form id="setup-form" class="game-tools" aria-labelledby="setup-title">
+        <h2 id="setup-title" class="setup-title">对局设置</h2>
+        <fieldset class="setup-field">
+          <legend>你执</legend>
+          <div class="choices">
+            <label class="choice"><input type="radio" name="color" value="black" checked><span>黑棋先手</span></label>
+            <label class="choice"><input type="radio" name="color" value="white"><span>白棋后手</span></label>
+          </div>
+        </fieldset>
+        <fieldset class="setup-field" aria-describedby="forbidden-help">
+          <legend>黑棋禁手</legend>
+          <div class="choices">
+            <label class="choice"><input type="radio" name="forbidden" value="off" checked><span>关闭</span></label>
+            <label class="choice"><input type="radio" name="forbidden" value="on"><span>开启</span></label>
+          </div>
+          <p id="forbidden-help" class="setup-note">开启后，黑棋未成五连时不能走长连、四四或三三。</p>
+        </fieldset>
+        <fieldset class="setup-field">
+          <legend>电脑难度</legend>
+          <div class="choices">
+            <label class="choice"><input type="radio" name="difficulty" value="easy"><span>简单</span></label>
+            <label class="choice"><input type="radio" name="difficulty" value="normal" checked><span>普通</span></label>
+            <label class="choice"><input type="radio" name="difficulty" value="hard"><span>困难</span></label>
+          </div>
+        </fieldset>
+        <button id="start" class="action action--primary start-action" type="submit">开始对弈</button>
+      </form>
+
+      <div class="board-panel">
+        <div class="board-surface">
+          <svg class="board-lines" viewBox="0 0 15 15" aria-hidden="true" focusable="false">
+            <path id="lattice"/>
+            <circle cx="3.5" cy="3.5" r=".075"/>
+            <circle cx="11.5" cy="3.5" r=".075"/>
+            <circle cx="7.5" cy="7.5" r=".075"/>
+            <circle cx="3.5" cy="11.5" r=".075"/>
+            <circle cx="11.5" cy="11.5" r=".075"/>
+          </svg>
+          <div id="board" class="board-grid" role="grid" aria-label="五子棋棋盘" aria-describedby="keyboard-hint" inert></div>
+        </div>
+        <div class="board-caption">
+          <p id="keyboard-hint">方向键移动，回车或空格落子</p>
+          <p id="move-count">落子 0 手</p>
+        </div>
+      </div>
+
+      <section id="play-tools" class="game-tools" aria-label="棋局操作" hidden>
+        <ul class="players" role="list">
+          <li>
+            <span class="player-stone" data-stone="black" aria-hidden="true"></span>
+            <span><strong>你</strong><small>黑棋 · 先手</small></span>
+          </li>
+          <li>
+            <span class="player-stone" data-stone="white" aria-hidden="true"></span>
+            <span><strong>电脑</strong><small>白棋 · 后手</small></span>
+          </li>
+        </ul>
+        <div class="actions">
+          <button id="restart" class="action action--primary" type="button">重新开始</button>
+          <button id="undo" class="action" type="button" disabled>悔棋</button>
+        </div>
+        <p class="rule-note"><span id="game-options"></span><br><span id="win-rule"></span></p>
+      </section>
+    </div>
+
+    <noscript><p>请启用 JavaScript 后开始对弈。</p></noscript>
+  </main>
+</body>
+</html>
